@@ -6,16 +6,19 @@ namespace AddressBookSystem
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Welcome to Address Book Program");
-
             AddressBook addressBook = new AddressBook();
             bool exit = false;
+
+            Console.WriteLine("Welcome to Address Book Program");
 
             while (!exit)
             {
                 Console.WriteLine("\nMenu");
                 Console.WriteLine("1. Add Contact");
-                Console.WriteLine("2. Exit");
+                Console.WriteLine("2. Edit Contact");
+                Console.WriteLine("3. Delete Contact");
+                Console.WriteLine("4. Display All Contacts");
+                Console.WriteLine("5. Exit");
                 Console.Write("Enter your choice: ");
 
                 int choice = Convert.ToInt32(Console.ReadLine());
@@ -27,47 +30,60 @@ namespace AddressBookSystem
                         break;
 
                     case 2:
+                        Console.Write("Enter First Name to Edit: ");
+                        addressBook.EditContact(Console.ReadLine());
+                        break;
+
+                    case 3:
+                        Console.Write("Enter First Name to Delete: ");
+                        addressBook.DeleteContact(Console.ReadLine());
+                        break;
+
+                    case 4:
+                        addressBook.DisplayAllContacts();
+                        break;
+
+                    case 5:
                         exit = true;
-                        Console.WriteLine("Exiting Address Book...");
+                        Console.WriteLine("Exiting...");
                         break;
 
                     default:
-                        Console.WriteLine("Invalid choice. Try again.");
+                        Console.WriteLine("Invalid choice.");
                         break;
                 }
             }
         }
 
-        // Method to take contact details from console
         static void AddContactMenu(AddressBook addressBook)
         {
-            Console.Write("Enter First Name: ");
+            Console.Write("First Name: ");
             string firstName = Console.ReadLine();
 
-            Console.Write("Enter Last Name: ");
+            Console.Write("Last Name: ");
             string lastName = Console.ReadLine();
 
-            Console.Write("Enter Address: ");
+            Console.Write("Address: ");
             string address = Console.ReadLine();
 
-            Console.Write("Enter City: ");
+            Console.Write("City: ");
             string city = Console.ReadLine();
 
-            Console.Write("Enter State: ");
+            Console.Write("State: ");
             string state = Console.ReadLine();
 
-            Console.Write("Enter ZIP: ");
+            Console.Write("ZIP: ");
             string zip = Console.ReadLine();
 
-            Console.Write("Enter Phone Number: ");
+            Console.Write("Phone: ");
             string phone = Console.ReadLine();
 
-            Console.Write("Enter Email: ");
+            Console.Write("Email: ");
             string email = Console.ReadLine();
 
             ContactPerson person = new ContactPerson(
-                firstName, lastName, address,
-                city, state, zip, phone, email
+                firstName, lastName, address, city,
+                state, zip, phone, email
             );
 
             addressBook.AddContact(person);
